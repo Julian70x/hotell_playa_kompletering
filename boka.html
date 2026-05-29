@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Boka ditt rum på Hotell Playa – fyll i formuläret för att reservera din vistelse.">
+  <title>Boka – Hotell Playa</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <a class="skip-link" href="#huvudinnehall">Hoppa till innehåll</a>
+
+  <header>
+    <img class="hero-bild" src="hero.webp" alt="Hotell Playa – bungalower över vattnet">
+    <img class="logo" src="logo.webp" alt="Hotell Playa logotyp">
+  </header>
+
+  <nav aria-label="Huvudnavigation">
+    <span class="nav-rubrik" aria-hidden="true">Boka</span>
+    <button class="hamburger" id="hamburger-knapp" aria-expanded="false" aria-label="Öppna meny">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Välkommen</a></li>
+      <li><a href="boka.html" class="aktiv" aria-current="page">Boka</a></li>
+      <li><a href="hitta.html">Hitta</a></li>
+      <li><a href="erbjudanden.html">Erbjudanden</a></li>
+    </ul>
+  </nav>
+
+  <main id="huvudinnehall">
+
+    <form>
+      <div class="kort">
+        <h1>Boka rum</h1>
+        <div class="formular">
+          <label for="fornamn">Förnamn</label>
+          <input type="text" id="fornamn" name="fornamn"
+                 placeholder="Ditt förnamn" autocomplete="given-name"
+                 aria-required="true" required>
+
+          <label for="efternamn">Efternamn</label>
+          <input type="text" id="efternamn" name="efternamn"
+                 placeholder="Ditt efternamn" autocomplete="family-name"
+                 aria-required="true" required>
+
+          <label for="rumstyp">Rumstyp</label>
+          <select id="rumstyp" name="rumstyp" aria-required="true" required>
+            <option value="">Välj rumstyp</option>
+            <option value="enkel">Enkelrum</option>
+            <option value="dubbel">Dubbelrum</option>
+            <option value="svit">Svit</option>
+            <option value="bungalow">Bungalow</option>
+          </select>
+
+          <label for="incheckning">Incheckning</label>
+          <input type="date" id="incheckning" name="incheckning"
+                 aria-required="true" required>
+
+          <label for="utcheckning">Utcheckning</label>
+          <input type="date" id="utcheckning" name="utcheckning"
+                 aria-required="true" required>
+        </div>
+      </div>
+
+      <div class="kort">
+        <h2>Övrigt</h2>
+        <div class="formular-ovrigt">
+          <label for="ovrigt">Önskemål</label>
+          <textarea id="ovrigt" name="ovrigt"
+                    placeholder="Skriv eventuella önskemål här…"></textarea>
+        </div>
+        <div class="formular-skicka">
+          <button type="submit" class="knapp" data-skicka="true">Skicka bokning</button>
+        </div>
+        <div class="ring-oss">
+          <strong>Ring oss:</strong>
+          <span><a href="tel:+46767594372">076 759 43 72</a></span>
+        </div>
+      </div>
+    </form>
+
+  </main>
+
+  <footer>
+    <p>Hotell Playa &nbsp;|&nbsp; Storgatan 1 &nbsp;|&nbsp; 123 45 Storstad &nbsp;|&nbsp;
+      <a href="tel:+4601212345">012 – 12 34 56</a>
+    </p>
+  </footer>
+
+</body>
+</html>

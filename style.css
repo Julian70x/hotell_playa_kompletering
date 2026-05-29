@@ -1,0 +1,760 @@
+/* =============================================
+   Hotell Playa – style.css
+   WCAG AA-kompatibel kontrast på alla element
+   ============================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+3:wght@300;400;600&display=swap');
+
+/* --- CSS-variabler --- */
+:root {
+  --hav-djup:      #0b3d5e;   /* primär mörkblå – kontrast 10:1 mot vit */
+  --hav-mellan:    #15659a;   /* interaktiv blå – kontrast 5.5:1 mot vit */
+  --hav-ljus:      #d0ecf8;   /* kort-bakgrund – kontrast 12:1 mot --text-mork */
+  --hav-bakgrund:  #e8f5fc;   /* sidans bakgrund */
+  --sand:          #f5f0e8;   /* sekundär yta */
+  --guld-nav:      #a06600;   /* nav aktiv bakgrund – vit text 4.78:1 ✓ AA */
+  --guld-fokus:    #8b5e00;   /* focus-outline mot vit 5.68:1 / hav-ljus 4.61:1 ✓ AA */
+  --vit:           #ffffff;
+  --text-mork:     #0b2535;   /* kontrast 15:1 mot --hav-ljus */
+  --text-nav:      #ffffff;   /* kontrast 7:1 mot --hav-djup */
+  --text-subtil:   #1a4a6b;   /* kontrast 5.5:1 mot --hav-ljus */
+  --rundning:      14px;
+  --skugga:        0 4px 20px rgba(11,61,94,0.15);
+  --skugga-tung:   0 8px 32px rgba(11,61,94,0.22);
+  --font-display:  'Playfair Display', Georgia, serif;
+  --font-body:     'Source Sans 3', 'Trebuchet MS', sans-serif;
+}
+
+/* --- Reset & bas --- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--hav-bakgrund);
+  color: var(--text-mork);
+  font-size: 1rem;
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+/* =============================================
+   HEADER
+   ============================================= */
+header {
+  width: 100%;
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+}
+
+header::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(11,61,94,0.35) 0%,
+    rgba(11,61,94,0.05) 60%,
+    rgba(11,61,94,0.45) 100%
+  );
+}
+
+header img.hero-bild {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.logo {
+  position: absolute;
+  top: 16px;
+  left: 20px;
+  height: 110px;
+  width: auto;
+  z-index: 2;
+  filter: drop-shadow(0 2px 8px rgba(0,0,0,0.4));
+}
+
+/* =============================================
+   NAVIGATION
+   ============================================= */
+nav {
+  background-color: var(--hav-djup);
+  border-radius: var(--rundning);
+  margin: 18px auto;
+  max-width: 1100px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;   /* länkarna vänster */
+  gap: 0;
+  box-shadow: var(--skugga);
+}
+
+/* Rubrik på mobil */
+nav .nav-rubrik {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--text-nav);
+  padding: 14px 0;
+  flex: 1;
+  letter-spacing: 0.03em;
+}
+
+nav .nav-links {
+  display: flex;
+  list-style: none;
+  gap: 4px;
+  margin: 0;
+  padding: 6px 0;
+}
+
+nav .nav-links li a {
+  color: var(--text-nav);           /* #fff – kontrast 7:1 mot --hav-djup */
+  text-decoration: none;
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  font-weight: 400;
+  padding: 10px 18px;
+  border-radius: 8px;
+  display: block;
+  transition: background-color 0.2s, color 0.2s;
+  letter-spacing: 0.02em;
+}
+
+nav .nav-links li a:hover {
+  background-color: rgba(255,255,255,0.15);
+  color: var(--vit);
+}
+
+nav .nav-links li a.aktiv {
+  background-color: var(--guld-nav);
+  color: var(--vit);               /* kontrast 4.78:1 mot --guld-nav ✓ AA */
+  font-weight: 600;
+}
+
+/* Focus-synlig för tangentbordsnavigering */
+nav .nav-links li a:focus-visible {
+  outline: 3px solid var(--guld-fokus);
+  outline-offset: 2px;
+}
+
+/* Hamburger-knapp (dold på desktop) */
+.hamburger {
+  display: none;
+  background: none;
+  border: 2px solid rgba(255,255,255,0.5);
+  border-radius: 6px;
+  cursor: pointer;
+  padding: 8px 10px;
+  margin-left: auto;
+}
+
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 3px;
+  background-color: var(--vit);
+  margin: 4px 0;
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+
+.hamburger[aria-expanded="true"] span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.hamburger[aria-expanded="true"] span:nth-child(2) {
+  opacity: 0;
+}
+.hamburger[aria-expanded="true"] span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* =============================================
+   MAIN / KORT
+   ============================================= */
+main {
+  max-width: 1100px;
+  margin: 0 auto 32px;
+  padding: 0 16px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+
+.kort {
+  background-color: var(--hav-ljus);
+  border-radius: var(--rundning);
+  padding: 28px 28px 24px;
+  box-shadow: var(--skugga);
+  border: 1px solid rgba(11,61,94,0.08);
+  transition: box-shadow 0.25s;
+}
+
+.kort:hover {
+  box-shadow: var(--skugga-tung);
+}
+
+.kort h1 {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--hav-djup);          /* kontrast 10:1 mot --hav-ljus */
+  margin-bottom: 14px;
+  line-height: 1.2;
+  border-bottom: 2px solid var(--guld-fokus);
+  padding-bottom: 10px;
+}
+
+.kort h2 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--hav-djup);
+  margin-bottom: 12px;
+  line-height: 1.25;
+}
+
+.kort p {
+  color: var(--text-mork);         /* kontrast 12:1 mot --hav-ljus */
+  font-size: 1rem;
+  line-height: 1.75;
+  margin-bottom: 10px;
+}
+
+.kort p:last-of-type {
+  margin-bottom: 0;
+}
+
+/* Länkar i löptext – alltid understrykning, ej bara färg (WCAG 1.4.1) */
+.kort p a,
+.kort li a {
+  color: var(--hav-mellan);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 600;
+}
+
+.kort p a:hover,
+.kort li a:hover {
+  color: var(--hav-djup);
+  text-decoration-thickness: 2px;
+}
+
+/* =============================================
+   OPPETTIDER-TABELL
+   ============================================= */
+.oppettider {
+  margin-top: 14px;
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.95rem;
+}
+
+.oppettider caption {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: var(--hav-djup);
+  text-align: left;
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+}
+
+.oppettider th,
+.oppettider td {
+  padding: 9px 14px;
+  text-align: left;
+  border-bottom: 1px solid rgba(11,61,94,0.12);
+  color: var(--text-mork);
+}
+
+.oppettider th {
+  background-color: var(--hav-djup);
+  color: var(--vit);              /* kontrast 10:1 */
+  font-weight: 600;
+  font-family: var(--font-body);
+}
+
+.oppettider tr:last-child td { border-bottom: none; }
+
+.oppettider tr:nth-child(even) td {
+  background-color: rgba(11,61,94,0.05);
+}
+
+/* =============================================
+   BILDSPEL
+   ============================================= */
+.bildspel {
+  position: relative;
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--hav-djup);
+  margin-top: 14px;
+}
+
+.bildspel-bild {
+  display: none;
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+}
+
+.bildspel-bild.synlig {
+  display: block;
+  animation: bildFade 0.5s ease;
+}
+
+@keyframes bildFade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.bildspel-kontroller {
+  display: flex;
+  justify-content: center;
+  gap: 0;               /* gap hanteras av padding på knappen */
+  padding: 6px 0 2px;
+}
+
+/* Knappen är 44×44px klickyta – punkten visas via ::after */
+.bildspel-punkt {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;      /* WCAG 2.5.8 / Lighthouse touch target */
+  min-height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  position: relative;
+}
+
+/* Den synliga punkten (10px) centrerad inuti klickytan */
+.bildspel-punkt::after {
+  content: '';
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--hav-djup);
+  background: transparent;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.bildspel-punkt.aktiv::after {
+  background: var(--hav-djup);
+  transform: scale(1.2);
+}
+
+.bildspel-punkt:focus-visible {
+  outline: 3px solid var(--guld-fokus);
+  outline-offset: 2px;
+}
+
+.bildspel-punkt:hover::after {
+  background: var(--hav-mellan);
+}
+
+/* =============================================
+   ERBJUDANDEN-GRID
+   ============================================= */
+.erbjudanden-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-top: 10px;
+}
+
+.erbjudande-item {
+  text-align: center;
+  background: var(--sand);
+  border-radius: 10px;
+  padding: 14px 12px 16px;
+  border: 1px solid rgba(11,61,94,0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.erbjudande-item:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--skugga);
+}
+
+.erbjudande-item img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+}
+
+.erbjudande-item p {
+  color: var(--hav-djup);          /* kontrast 10:1 mot --sand */
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 10px 0 12px;
+  text-align: center;
+}
+
+/* =============================================
+   KNAPPAR
+   ============================================= */
+.knapp {
+  display: inline-block;
+  background-color: var(--hav-djup);
+  color: var(--vit);               /* kontrast 10:1 */
+  border: none;
+  border-radius: 30px;
+  padding: 10px 24px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  letter-spacing: 0.04em;
+  transition: background-color 0.2s, transform 0.15s;
+}
+
+.knapp:hover {
+  background-color: var(--hav-mellan);
+  transform: translateY(-1px);
+}
+
+.knapp:focus-visible {
+  outline: 3px solid var(--guld-fokus);
+  outline-offset: 3px;
+}
+
+/* =============================================
+   HJÄLPKLASSER FÖR AVSTÅND
+   ============================================= */
+.avstang-litet {
+  margin-top: 16px;
+}
+
+.avstang-medium {
+  margin-top: 20px;
+}
+
+/* =============================================
+   FORMULÄR
+   ============================================= */
+.formular {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px 18px;
+  align-items: center;
+  margin-top: 6px;
+}
+
+.formular label {
+  color: var(--text-mork);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.formular input[type="text"],
+.formular input[type="date"],
+.formular select {
+  width: 100%;
+  padding: 9px 12px;
+  border: 2px solid var(--hav-mellan);
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  background-color: var(--vit);
+  color: var(--text-mork);
+  transition: border-color 0.2s;
+}
+
+.formular input:focus,
+.formular select:focus {
+  outline: none;
+  border-color: var(--hav-djup);
+  box-shadow: 0 0 0 3px rgba(11,61,94,0.2);
+}
+
+.formular-ovrigt {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px 18px;
+  align-items: start;
+  margin-top: 8px;
+}
+
+.formular-ovrigt label {
+  color: var(--text-mork);
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding-top: 4px;
+}
+
+textarea {
+  width: 100%;
+  padding: 9px 12px;
+  border: 2px solid var(--hav-mellan);
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  background-color: var(--vit);
+  color: var(--text-mork);
+  resize: vertical;
+  min-height: 120px;
+  transition: border-color 0.2s;
+}
+
+textarea:focus {
+  outline: none;
+  border-color: var(--hav-djup);
+  box-shadow: 0 0 0 3px rgba(11,61,94,0.2);
+}
+
+.formular-skicka {
+  text-align: right;
+  margin-top: 18px;
+}
+
+.ring-oss {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  background: var(--hav-djup);
+  border-radius: 10px;
+  font-size: 0.95rem;
+}
+
+/* Standardavstånd för ring-oss i formulärkontext */
+.kort .ring-oss {
+  margin-top: 18px;
+}
+
+/* Extra avstånd för ring-oss i specifika sammanhang */
+.kort .ring-oss.stort-avstang {
+  margin-top: 20px;
+}
+
+.ring-oss strong {
+  color: var(--vit);              /* kontrast 10:1 */
+  font-weight: 600;
+}
+
+.ring-oss span {
+  color: var(--vit);
+}
+
+.ring-oss a {
+  color: #a8d8f0;                 /* kontrast 4.6:1 mot --hav-djup – AA */
+  text-decoration: underline;     /* alltid synlig – ej bara färg */
+  text-underline-offset: 3px;
+  font-weight: 600;
+}
+
+.ring-oss a:hover {
+  text-decoration-thickness: 2px;
+  color: var(--vit);
+}
+
+/* =============================================
+   KARTA
+   ============================================= */
+.karta-wrapper {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%;
+  height: 0;
+  overflow: hidden;
+  border-radius: 10px;
+  margin-top: 14px;
+  border: 2px solid var(--hav-mellan);
+}
+
+.karta-wrapper iframe {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  border: 0;
+}
+
+/* =============================================
+   FORMULÄR – FIELDSET OCH LEGEND
+   ============================================= */
+fieldset {
+  border: none;
+  margin: 0;
+  padding: 0;
+}
+
+fieldset:not(:first-child) {
+  margin-top: 16px;
+}
+
+legend {
+  font-weight: 600;
+  color: var(--text-mork);
+  margin-bottom: 8px;
+  font-size: 1rem;
+  padding: 0;
+}
+
+/* =============================================
+   TRANSPORT-RUTA
+   ============================================= */
+.transport-ruta {
+  border: 2px solid var(--hav-djup);
+  border-radius: var(--rundning);
+  padding: 18px 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-mork);
+  background-color: var(--vit);
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+.transport-ruta label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-weight: 400;
+}
+
+.transport-ruta input[type="radio"] {
+  accent-color: var(--hav-djup);
+  width: 18px;
+  height: 18px;
+}
+
+/* =============================================
+   FOOTER
+   ============================================= */
+footer {
+  background-color: var(--hav-djup);
+  color: var(--vit);             /* kontrast 10:1 */
+  text-align: center;
+  padding: 22px 16px;
+  font-size: 0.95rem;
+  margin-top: 8px;
+  letter-spacing: 0.02em;
+}
+
+footer a {
+  color: #a8d8f0;
+  text-decoration: underline;     /* alltid synlig – ej bara färg */
+  text-underline-offset: 3px;
+}
+
+footer a:hover {
+  text-decoration-thickness: 2px;
+  color: var(--vit);
+}
+
+/* =============================================
+   SKIP-LINK (tillgänglighet)
+   ============================================= */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  background: var(--guld-fokus);   /* kontrast vit text 5.68:1 ✓ AA */
+  color: var(--vit);
+  font-weight: 700;
+  padding: 12px 20px;
+  border-radius: 0 0 var(--rundning) 0;
+  z-index: 9999;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0;
+  top: 0;
+  width: auto;
+  height: auto;
+}
+
+/* =============================================
+   MEDDELANDE / TOAST
+   ============================================= */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: var(--hav-djup);
+  color: var(--vit);
+  padding: 14px 22px;
+  border-radius: 10px;
+  box-shadow: var(--skugga-tung);
+  font-size: 0.95rem;
+  font-weight: 600;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.3s, transform 0.3s;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+.toast.synlig {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =============================================
+   RESPONSIV – Mobil ≤ 768px
+   ============================================= */
+@media (max-width: 768px) {
+  header { height: 140px; }
+
+  .logo { height: 75px; }
+
+  .hamburger { display: block; }
+
+  nav {
+    flex-wrap: wrap;
+    padding: 8px 16px;
+    align-items: flex-start;
+  }
+
+  nav .nav-links {
+    display: none;
+    flex-direction: column;
+    gap: 0;
+    width: 100%;
+    padding: 6px 0 10px;
+  }
+
+  nav .nav-links.oppen { display: flex; }
+
+  nav .nav-links li a {
+    font-size: 1rem;
+    padding: 10px 8px;
+    border-top: 1px solid rgba(255,255,255,0.15);
+    border-radius: 0;
+  }
+
+  main { grid-template-columns: 1fr; }
+
+  .erbjudanden-grid { grid-template-columns: 1fr 1fr; }
+
+  .formular,
+  .formular-ovrigt { grid-template-columns: 1fr; }
+}

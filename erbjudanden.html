@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Erbjudanden på Hotell Playa – seniorrabatt, studentrabatt, medlemspris och bonus.">
+  <title>Erbjudanden – Hotell Playa</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <a class="skip-link" href="#huvudinnehall">Hoppa till innehåll</a>
+
+  <header>
+    <img class="hero-bild" src="hero.webp" alt="Hotell Playa – bungalower över vattnet">
+    <img class="logo" src="logo.webp" alt="Hotell Playa logotyp">
+  </header>
+
+  <nav aria-label="Huvudnavigation">
+    <span class="nav-rubrik" aria-hidden="true">Erbjudanden</span>
+    <button class="hamburger" id="hamburger-knapp" aria-expanded="false" aria-label="Öppna meny">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Välkommen</a></li>
+      <li><a href="boka.html">Boka</a></li>
+      <li><a href="hitta.html">Hitta</a></li>
+      <li><a href="erbjudanden.html" class="aktiv" aria-current="page">Erbjudanden</a></li>
+    </ul>
+  </nav>
+
+  <main id="huvudinnehall">
+
+    <div class="kort">
+      <h1>Erbjudanden</h1>
+      <p>Vi erbjuder flera förmånliga priser för olika grupper. Välj det alternativ som passar dig bäst.</p>
+      <div class="erbjudanden-grid">
+
+        <div class="erbjudande-item">
+          <img src="senior.webp" alt="Seniorer som bor på hotellet">
+          <p>Seniorrabatt 65+</p>
+          <a href="boka.html" class="knapp">Läs mer</a>
+        </div>
+
+        <div class="erbjudande-item">
+          <img src="student.webp" alt="Studenter som kopplar av">
+          <p>Studentrabatt</p>
+          <a href="boka.html" class="knapp">Läs mer</a>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="kort">
+      <h2>Fler erbjudanden</h2>
+      <p>Bli medlem och samla bonuspoäng – eller njut av exklusiva medlemspriser direkt.</p>
+      <div class="erbjudanden-grid">
+
+        <div class="erbjudande-item">
+          <img src="medlem.webp" alt="Medlemmar njuter av hotellet">
+          <p>Medlemspris</p>
+          <a href="boka.html" class="knapp">Läs mer</a>
+        </div>
+
+        <div class="erbjudande-item">
+          <img src="bonus.webp" alt="Bonusgäster på spa">
+          <p>Bonus</p>
+          <a href="boka.html" class="knapp">Läs mer</a>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    <p>Hotell Playa &nbsp;|&nbsp; Storgatan 1 &nbsp;|&nbsp; 123 45 Storstad &nbsp;|&nbsp;
+      <a href="tel:+4601212345">012 – 12 34 56</a>
+    </p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Välkommen till Hotell Playa – ett paradis vid havet med exklusiva rum och fantastiska upplevelser.">
+  <title>Välkommen – Hotell Playa</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <a class="skip-link" href="#huvudinnehall">Hoppa till innehåll</a>
+
+  <header>
+    <img class="hero-bild" src="hero.webp" alt="Hotell Playa – bungalower över vattnet">
+    <img class="logo" src="logo.webp" alt="Hotell Playa logotyp">
+  </header>
+
+  <nav aria-label="Huvudnavigation">
+    <span class="nav-rubrik" aria-hidden="true">Hem</span>
+    <button class="hamburger" id="hamburger-knapp" aria-expanded="false" aria-label="Öppna meny">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html" class="aktiv" aria-current="page">Välkommen</a></li>
+      <li><a href="boka.html">Boka</a></li>
+      <li><a href="hitta.html">Hitta</a></li>
+      <li><a href="erbjudanden.html">Erbjudanden</a></li>
+    </ul>
+  </nav>
+
+  <main id="huvudinnehall">
+
+    <!-- Välkomstkort -->
+    <div class="kort">
+      <h1>Välkommen till Hotell Playa</h1>
+      <p>
+        Vi tror att en bra hotellvistelse handlar om mer än bara en säng för natten.
+        Hos oss kliver du in i en varm och avkopplande miljö där personlig service
+        och din komfort alltid kommer först.
+      </p>
+      <p>
+        Oavsett om du är här för en välförtjänt semester eller på genomresa, ser vi
+        till att du får en lugn och inspirerande vistelse. Njut av våra omsorgsfullt
+        inredda rum och börja morgonen på bästa sätt med vår uppskattade frukost.
+      </p>
+      <p>Vi ser fram emot att ta hand om dig!</p>
+    </div>
+
+    <!-- Öppettider -->
+    <div class="kort">
+      <h2>Öppettider</h2>
+      <table class="oppettider" aria-label="Hotellets öppettider">
+        <thead>
+          <tr>
+            <th scope="col">Avdelning</th>
+            <th scope="col">Vardagar</th>
+            <th scope="col">Helg</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Reception</td>
+            <td>06:00 – 22:00</td>
+            <td>07:00 – 22:00</td>
+          </tr>
+          <tr>
+            <td>Frukost</td>
+            <td>06:30 – 10:00</td>
+            <td>07:00 – 11:00</td>
+          </tr>
+          <tr>
+            <td>Restaurang</td>
+            <td>12:00 – 21:00</td>
+            <td>12:00 – 22:00</td>
+          </tr>
+          <tr>
+            <td>Spa &amp; Gym</td>
+            <td>07:00 – 21:00</td>
+            <td>08:00 – 20:00</td>
+          </tr>
+          <tr>
+            <td>Pool</td>
+            <td>08:00 – 21:00</td>
+            <td>08:00 – 21:00</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Bildspel -->
+    <div class="kort">
+      <h2>Våra rum</h2>
+      <div class="bildspel" role="region" aria-label="Bildspel av hotellet">
+        <img class="bildspel-bild innehall-bild" src="rum1.webp" alt="Seniorgäster njuter av hotellet">
+        <img class="bildspel-bild innehall-bild" src="rum2.webp" alt="Studentgäster kopplar av vid poolen">
+        <img class="bildspel-bild innehall-bild" src="rum3.webp"   alt="Bungalower över vattnet i solnedgång">
+      </div>
+    </div>
+
+    <!-- Snabb-boka -->
+    <div class="kort">
+      <h2>Snabboka</h2>
+      <p>Välj datum och rumstyp för att komma igång med din bokning.</p>
+      <div class="avstang-litet">
+        <a href="boka.html" class="knapp">Boka rum nu</a>
+      </div>
+      <div class="ring-oss">
+        <strong>Ring oss:</strong>
+        <span><a href="tel:+46767594372">076 759 43 72</a></span>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    <p>Hotell Playa &nbsp;|&nbsp; Storgatan 1 &nbsp;|&nbsp; 123 45 Storstad &nbsp;|&nbsp;
+      <a href="tel:+4601212345">012 – 12 34 56</a>
+    </p>
+  </footer>
+
+</body>
+</html>
